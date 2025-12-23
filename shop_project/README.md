@@ -4,12 +4,18 @@
 python -m venv venv
 source venv/bin/activate    # Mac/Linux
 venv\Scripts\activate       # Windows
+cd shop_project
 
 3. Установите зависимости:
 
 pip install django djangorestframework djangorestframework-simplejwt drf-spectacular
 
-4. Выполните миграции:
+
+4. 1.  docker-compose up --build
+
+         # ...либо...
+
+4. 2. Выполните миграции:
 
 python manage.py makemigrations
 python manage.py migrate
@@ -20,7 +26,9 @@ python manage.py createsuperuser
 
 6. Запустите сервер разработки:
 
-1) Откройте документацию: http://127.0.0.1:8000/api/docs/
+python manage.py runserver
+
+1) Откройте документацию: http://localhost:8001/api/docs/
 2) Получите JWT-токен:
 - POST /api/token/
 - username: admin

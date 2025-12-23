@@ -40,7 +40,7 @@ INSTALLED_APPS = [
 
     'rest_framework',
     'drf_spectacular',       # Для Swagger
-    'shop',                  # Наше приложение
+    'shop',                  # Приложение
 ]
 
 MIDDLEWARE = [
@@ -78,8 +78,12 @@ WSGI_APPLICATION = 'shop_project.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'shop_db',
+        'USER': 'shop_user',
+        'PASSWORD': 'shop_pass',
+        'HOST': 'db',   # имя сервиса из docker-compose
+        'PORT': '5432',
     }
 }
 
@@ -122,16 +126,16 @@ STATIC_URL = 'static/'
 
 
 REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': (
-        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    'DEFAULT_AUTHENTICATION_CLASSES': (       # Глобальная аутентификация
+        'rest_framework_simplejwt.authentication.JWTAuthentication',   # Только JWT
     ),
     'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
     'PAGE_SIZE': 10,  # Пагинация по 10 элементов на страницу (для всех List-эндпоинтов)
-    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',  # Для Swagger
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',  # включает генерацию схемы для Swagger
 }
 
 
-SPECTACULAR_SETTINGS = {
+SPECTACULAR_SETTINGS = {   # Настройки Swagger
     'TITLE': 'API Интернет-магазина компьютерной техники',
     'DESCRIPTION': 'Полное CRUD API с JWT аутентификацией',
     'VERSION': '1.0.0',
