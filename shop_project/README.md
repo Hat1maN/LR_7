@@ -43,6 +43,7 @@ Bearer ваш_access_токен
 
 5) docker-compose down
 
+
 ## Важные файлы
 
 - `shop/models.py` — модели (4 связанные таблицы)
